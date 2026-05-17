@@ -1,489 +1,1779 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BasketIQ | The Zero-Friction AI Basketball Platform</title>
-    <meta name="description" content="Revolutionizing basketball methodology with Generative AI. Advanced Graph-RAG engine for practicing planning, automated chronicles, and elite coaching insights.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://basketiq.io/">
-    <meta property="og:title" content="BasketIQ | The Zero-Friction AI Basketball Platform">
-    <meta property="og:description" content="AI-powered basketball methodology. Scaling elite knowledge to every club with Zero-Friction voice processing.">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="og:image" content="https://basketiq.io/assets/logo.png">
-    <link rel="icon" type="image/png" href="assets/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BasketIQ — El asistente de IA para entrenadores de baloncesto</title>
+<meta name="description" content="BasketIQ es el asistente de IA para entrenadores de baloncesto de base. Planifica entrenamientos, genera crónicas y gestiona tu equipo — por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Tokens ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <!-- Twitter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --accent-primary: #2563eb;
-            --accent-glow: rgba(37, 99, 235, 0.25);
-            --accent-secondary: #dc2626;
-            --glass-bg: rgba(255, 255, 255, 0.75);
-            --glass-border: rgba(15, 23, 42, 0.08);
-        }
+:root {
+  --blue:        #185FA5;
+  --blue-mid:    #1e75c8;
+  --blue-light:  #E6F1FB;
+  --orange:      #E87722;
+  --orange-light:#FFF3E8;
+  --black:       #0d1117;
+  --gray-900:    #111827;
+  --gray-700:    #374151;
+  --gray-500:    #6B7280;
+  --gray-300:    #D1D5DB;
+  --gray-100:    #F3F4F6;
+  --gray-50:     #F9FAFB;
+  --white:       #ffffff;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --font-display:'Syne', sans-serif;
+  --font-body:   'DM Sans', sans-serif;
+  --transition:  0.2s ease;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
-        }
+html { scroll-behavior: smooth; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--gray-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 
-        /* Dynamic Background Orbs */
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            z-index: -1;
-            opacity: 0.5;
-            animation: float 20s infinite ease-in-out;
-        }
+/* ── Utilities ────────────────────────────────────────────────────── */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 88px 0; }
+.section-sm { padding: 56px 0; }
 
-        .orb-1 {
-            width: 400px;
-            height: 400px;
-            background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
-            top: -100px;
-            left: -100px;
-        }
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--orange); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.eyebrow::before {
+  content: ''; display: block;
+  width: 24px; height: 2px; background: var(--orange);
+  flex-shrink: 0;
+}
 
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, var(--accent-secondary), #f43f5e);
-            bottom: -50px;
-            right: -50px;
-            animation-delay: -10s;
-        }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700; line-height: 1.15;
+  color: var(--gray-900); margin-bottom: 16px;
+}
+.section-title .blue { color: var(--blue); }
+.section-title .orange { color: var(--orange); }
 
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -50px) scale(1.1); }
-            66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
+.section-sub {
+  font-size: 17px; color: var(--gray-500);
+  line-height: 1.7; max-width: 560px;
+}
 
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem 5%;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--glass-border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+/* ── Navbar ───────────────────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1080px; margin: 0 auto;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 800;
+  text-decoration: none; letter-spacing: -0.02em;
+}
+.logo .basket { color: var(--blue); }
+.logo .iq { color: var(--orange); }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: linear-gradient(to right, var(--text-main), var(--text-muted));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-        }
+.nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-links a {
+  font-size: 14px; font-weight: 500;
+  color: var(--gray-500); text-decoration: none;
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--gray-900); }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            margin-left: 2rem;
-            font-weight: 400;
-            transition: color 0.3s ease;
-        }
+.nav-cta {
+  background: var(--blue); color: var(--white);
+  border: none; border-radius: var(--radius-md);
+  padding: 10px 20px; font-size: 14px; font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer; text-decoration: none;
+  transition: background var(--transition), transform var(--transition);
+  display: inline-block;
+}
+.nav-cta:hover { background: var(--blue-mid); transform: translateY(-1px); }
 
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
+/* ── Hero ─────────────────────────────────────────────────────────── */
+.hero {
+  background: var(--white);
+  padding: 96px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 1px; background: var(--gray-100);
+}
 
-        /* Hero Section */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 6rem 5% 4rem;
-            min-height: 80vh;
-            position: relative;
-            z-index: 10;
-        }
+/* Subtle court lines background */
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0.03;
+}
+.hero-bg svg { width: 100%; height: 100%; }
 
-        .badge {
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--accent-primary);
-            padding: 0.5rem 1.2rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            animation: pulse-border 2s infinite;
-        }
+.hero-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+  position: relative; z-index: 1;
+}
 
-        @keyframes pulse-border {
-            0%, 100% { border-color: rgba(59, 130, 246, 0.2); box-shadow: 0 0 0px var(--accent-primary); }
-            50% { border-color: rgba(59, 130, 246, 0.6); box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
-        }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue-light); color: var(--blue);
+  font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero-badge .pulse {
+  width: 8px; height: 8px;
+  background: var(--blue); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
 
-        h1 {
-            font-size: clamp(3rem, 6vw, 5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            max-width: 900px;
-        }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800; line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--gray-900);
+  margin-bottom: 20px;
+}
+.hero h1 .blue { color: var(--blue); }
+.hero h1 .orange { color: var(--orange); }
 
-        h1 span {
-            background: linear-gradient(to right, var(--accent-primary), #a855f7);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+.hero-sub {
+  font-size: 18px; color: var(--gray-500);
+  line-height: 1.65; margin-bottom: 36px;
+  max-width: 460px;
+}
 
-        .subtitle {
-            font-size: clamp(1.1rem, 2vw, 1.3rem);
-            color: var(--text-muted);
-            max-width: 700px;
-            margin-bottom: 3rem;
-            line-height: 1.6;
-        }
+.hero-ctas {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.btn-primary {
+  background: var(--blue); color: var(--white);
+  border: none; border-radius: var(--radius-md);
+  padding: 14px 28px; font-size: 15px; font-weight: 600;
+  font-family: var(--font-body); cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary:hover {
+  background: var(--blue-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(24,95,165,0.25);
+}
+.btn-secondary {
+  background: var(--white); color: var(--gray-900);
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: 13px 28px; font-size: 15px; font-weight: 500;
+  font-family: var(--font-body); cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.btn-secondary:hover {
+  border-color: var(--gray-500);
+  transform: translateY(-1px);
+}
 
-        .cta-group {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+.hero-trust {
+  font-size: 13px; color: var(--gray-500);
+  display: flex; align-items: center; gap: 8px;
+}
+.trust-dot {
+  width: 8px; height: 8px;
+  background: #22c55e; border-radius: 50%;
+  flex-shrink: 0;
+}
 
-        .btn {
-            padding: 1.1rem 2.8rem;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-        }
+/* WhatsApp mockup */
+.hero-visual { position: relative; }
 
-        .btn-primary {
-            background: var(--text-main);
-            color: var(--bg-color);
-            border: none;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
+.wa-device {
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.10), 0 4px 16px rgba(0,0,0,0.06);
+  max-width: 320px;
+  margin-left: auto;
+  animation: floatCard 5s ease-in-out infinite;
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
 
-        .btn-primary:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.2);
-        }
+.wa-top {
+  background: #075E54;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.wa-top-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.wa-top-name { font-size: 14px; font-weight: 600; color: white; }
+.wa-top-status { font-size: 11px; color: rgba(255,255,255,0.65); }
 
-        .btn-secondary {
-            background: var(--glass-bg);
-            color: var(--text-main);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px);
-        }
+.wa-body {
+  background: #ECE5DD;
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
 
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-        }
+.bubble-out {
+  align-self: flex-end;
+  background: #DCF8C6;
+  color: #111;
+  border-radius: 12px 12px 2px 12px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  max-width: 88%;
+}
+.bubble-in {
+  align-self: flex-start;
+  background: white;
+  color: #111;
+  border-radius: 2px 12px 12px 12px;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.55;
+  max-width: 92%;
+}
+.bubble-tag {
+  font-size: 10px; font-weight: 700;
+  color: #1e75c8; margin-bottom: 5px;
+}
+.bubble-context {
+  font-size: 10.5px;
+  background: #E6F1FB; color: #185FA5;
+  padding: 3px 8px; border-radius: 4px;
+  display: inline-block; margin-bottom: 6px;
+  font-weight: 600;
+}
+.bubble-check {
+  font-size: 11px; color: #1e75c8;
+  margin-top: 6px; display: flex; flex-direction: column; gap: 2px;
+}
+.wa-time {
+  font-size: 10px; color: #999;
+  align-self: flex-end; margin-top: -4px;
+}
 
-        /* Feature Showcase */
-        .features {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 4rem 5% 8rem;
-            position: relative;
-            z-index: 10;
-        }
+/* Floating stat card */
+.stat-card {
+  position: absolute; left: -32px; bottom: 60px;
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+  display: flex; align-items: center; gap: 12px;
+  white-space: nowrap;
+  animation: floatStat 6s ease-in-out infinite;
+}
+@keyframes floatStat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.stat-icon {
+  width: 36px; height: 36px;
+  background: var(--orange-light);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800; color: var(--gray-900);
+  line-height: 1;
+}
+.stat-lbl { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
 
-        .glass-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 32px;
-            padding: 4rem;
-            max-width: 1000px;
-            width: 100%;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 4rem;
-            align-items: center;
-            transition: all 0.4s ease;
-            margin-bottom: 4rem;
-        }
+/* ── Partner strip ────────────────────────────────────────────────── */
+.partner-strip {
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 20px 24px;
+}
+.partner-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.partner-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--gray-300); white-space: nowrap;
+}
+.partner-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  font-size: 13px; font-weight: 500; color: var(--gray-700);
+}
+.partner-pill .live { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; flex-shrink: 0; }
 
-        .glass-card:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.05);
-        }
+/* ── Problem section ──────────────────────────────────────────────── */
+.problem-section { background: white; border-bottom: 1px solid var(--gray-100); }
 
-        .feature-text h3 {
-            font-size: 2.2rem;
-            margin-bottom: 1.2rem;
-            background: linear-gradient(to right, #fff, #94a3b8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.02em;
-        }
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px; margin-top: 48px;
+}
+.pain-card {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.pain-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+}
+.pain-icon {
+  width: 44px; height: 44px;
+  background: white; border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 14px;
+}
+.pain-card h4 {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 700;
+  color: var(--gray-900); margin-bottom: 8px;
+}
+.pain-card p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
 
-        .feature-text p {
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
+/* ── Product demo ─────────────────────────────────────────────────── */
+.demo-section { background: var(--gray-50); border-bottom: 1px solid var(--gray-100); }
 
-        .mockup {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 2rem;
-            position: relative;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
-        }
+.demo-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 40px; margin-bottom: 32px;
+}
+.demo-tab {
+  background: white; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  font-size: 13px; font-weight: 500; color: var(--gray-500);
+  cursor: pointer; transition: all var(--transition);
+  font-family: var(--font-body);
+}
+.demo-tab.active {
+  background: var(--blue); border-color: var(--blue);
+  color: white;
+}
+.demo-tab:hover:not(.active) { border-color: var(--gray-400); color: var(--gray-700); }
 
-        .chat-bubble {
-            background: var(--accent-primary);
-            color: white;
-            padding: 1.2rem;
-            border-radius: 20px 20px 0 20px;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            width: 90%;
-            margin-left: auto;
-            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
-        }
+.demo-panels {}
+.demo-panel { display: none; }
+.demo-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 
-        .ai-response {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(168, 85, 247, 0.3);
-            padding: 1.2rem;
-            border-radius: 20px 20px 20px 0;
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            width: 100%;
-        }
+.demo-phone {
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.09);
+}
+.demo-wa-top {
+  background: #075E54; padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.demo-wa-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 12px; font-weight: 700; color: white;
+}
+.demo-wa-name { font-size: 13px; font-weight: 600; color: white; }
+.demo-wa-status { font-size: 10px; color: rgba(255,255,255,0.65); }
 
-        .ai-response strong {
-            color: #a855f7;
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 700;
-        }
+.demo-wa-body {
+  background: #ECE5DD; padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  min-height: 320px;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
 
-        .tags { display: flex; gap: 8px; margin-top: 12px; }
-        .tag {
-            background: rgba(168, 85, 247, 0.1);
-            color: #c084fc;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            border: 1px solid rgba(168, 85, 247, 0.2);
-        }
+.demo-text h3 {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 700; line-height: 1.2;
+  color: var(--gray-900); margin-bottom: 14px;
+}
+.demo-text .kicker {
+  font-size: 15px; color: var(--gray-500); line-height: 1.65; margin-bottom: 24px;
+}
+.demo-bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.demo-bullets li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 15px; color: var(--gray-700); line-height: 1.5;
+}
+.dbullet {
+  width: 22px; height: 22px; flex-shrink: 0;
+  background: var(--blue-light); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.dbullet-dot {
+  width: 7px; height: 7px;
+  background: var(--blue); border-radius: 50%;
+}
+.demo-arg {
+  margin-top: 24px; padding: 16px 20px;
+  background: var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 14px; color: var(--gray-700); line-height: 1.6;
+}
+.demo-arg strong { color: var(--orange); }
 
-        /* Partners Section */
-        .partners {
-            padding: 4rem 5%;
-            text-align: center;
-            border-top: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.01);
-        }
+/* ── Diferenciadores ──────────────────────────────────────────────── */
+.diff-section { background: white; border-bottom: 1px solid var(--gray-100); }
 
-        .partners h4 {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 3rem;
-        }
+.diff-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 16px; margin-top: 48px;
+}
+.diff-card {
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.diff-head {
+  background: var(--gray-50);
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.diff-vs-icon { font-size: 22px; }
+.diff-vs-label {
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 700; color: var(--gray-700);
+}
+.diff-rows { padding: 12px 0; }
+.diff-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 20px;
+  font-size: 13.5px; line-height: 1.45;
+}
+.diff-row.bad { color: var(--gray-500); }
+.diff-row.good {
+  background: linear-gradient(90deg, rgba(24,95,165,0.04), transparent);
+  color: var(--gray-800); font-weight: 500;
+}
+.diff-icon {
+  flex-shrink: 0; margin-top: 2px;
+  font-size: 13px; font-weight: 700;
+}
+.diff-row.bad .diff-icon { color: #ef4444; }
+.diff-row.good .diff-icon { color: var(--blue); }
 
-        .partner-grid {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 5rem;
-            flex-wrap: wrap;
-            opacity: 0.7;
-            filter: grayscale(1);
-            transition: all 0.5s ease;
-        }
+.first-mover {
+  margin-top: 32px;
+  background: linear-gradient(135deg, var(--blue-light), var(--orange-light));
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 20px 32px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.fm-badge {
+  background: var(--blue); color: white;
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 6px 14px; border-radius: 20px;
+  white-space: nowrap;
+}
+.first-mover p {
+  font-size: 15px; font-weight: 500; color: var(--gray-900);
+}
+.first-mover p span { color: var(--blue); }
 
-        .partner-grid:hover {
-            opacity: 1;
-            filter: grayscale(0);
-        }
+/* ── Módulos ──────────────────────────────────────────────────────── */
+.modules-section { background: var(--gray-50); border-bottom: 1px solid var(--gray-100); }
 
-        .partner-item {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 48px;
+}
+.module-card {
+  background: white;
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  position: relative;
+}
+.module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+  border-color: var(--blue);
+}
+.module-card.featured {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(24,95,165,0.08);
+}
+.mod-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 16px;
+}
+.module-card h4 {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700;
+  color: var(--gray-900); margin-bottom: 8px;
+}
+.module-card p {
+  font-size: 14px; color: var(--gray-500); line-height: 1.6;
+  margin-bottom: 14px;
+}
+.mod-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px;
+}
+.badge-live { background: #DCFCE7; color: #15803D; }
+.badge-soon { background: var(--gray-100); color: var(--gray-500); }
 
-        /* Footer */
-        footer {
-            padding: 5rem 5% 2rem;
-            background: #05070a;
-            border-top: 1px solid var(--glass-border);
-            text-align: center;
-        }
+/* ── Cómo funciona ────────────────────────────────────────────────── */
+.how-section { background: white; border-bottom: 1px solid var(--gray-100); }
 
-        .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; }
-        .footer-links { display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; }
-        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
-        .copy { color: var(--text-muted); font-size: 0.8rem; margin-top: 3rem; opacity: 0.5; }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 48px; position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: 12.5%; right: 12.5%; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+}
+.step-item { text-align: center; padding: 0 16px; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px; font-family: var(--font-display);
+  font-size: 20px; font-weight: 800; position: relative; z-index: 1;
+}
+.step-num.s1 { background: var(--blue); color: white; }
+.step-num.s2 { background: white; border: 2px solid var(--blue); color: var(--blue); }
+.step-num.s3 { background: white; border: 2px solid var(--blue); color: var(--blue); }
+.step-num.s4 { background: var(--orange); color: white; }
+.step-item h4 {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px;
+}
+.step-item p { font-size: 13px; color: var(--gray-500); line-height: 1.6; }
 
-        @media (max-width: 850px) {
-            .glass-card { grid-template-columns: 1fr; padding: 2rem; }
-            .feature-text h3 { font-size: 1.8rem; }
-            .partner-grid { gap: 2rem; }
-        }
-    </style>
+/* ── Founders ─────────────────────────────────────────────────────── */
+.founders-section { background: var(--gray-50); border-bottom: 1px solid var(--gray-100); }
+
+.founders-intro {
+  max-width: 560px;
+}
+
+.founders-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 48px;
+}
+.founder-card {
+  background: white;
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.founder-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.10);
+}
+
+.founder-header {
+  padding: 32px 32px 24px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.founder-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 22px; font-weight: 800;
+  flex-shrink: 0; border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+.av-blue { background: linear-gradient(135deg, var(--blue), var(--blue-mid)); color: white; }
+.av-orange { background: linear-gradient(135deg, var(--orange), #f59e0b); color: white; }
+.founder-name {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 800; color: var(--gray-900); margin-bottom: 2px;
+}
+.founder-role { font-size: 13px; color: var(--gray-500); font-weight: 500; }
+.founder-role-badge {
+  display: inline-block; margin-top: 6px;
+  background: var(--blue-light); color: var(--blue);
+  font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px;
+}
+
+.founder-body { padding: 24px 32px 28px; }
+.founder-bio {
+  font-size: 14px; color: var(--gray-600); line-height: 1.7;
+  margin-bottom: 20px;
+}
+.founder-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 20px;
+}
+.fstat {
+  background: var(--gray-50); border-radius: var(--radius-md);
+  padding: 12px; text-align: center;
+}
+.fstat-val {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800; color: var(--gray-900);
+  line-height: 1;
+}
+.fstat-val.blue { color: var(--blue); }
+.fstat-val.orange { color: var(--orange); }
+.fstat-lbl { font-size: 11px; color: var(--gray-500); margin-top: 4px; line-height: 1.3; }
+
+.founder-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.ftag {
+  font-size: 12px; padding: 4px 12px;
+  background: var(--gray-50); color: var(--gray-600);
+  border: 1px solid var(--gray-100); border-radius: 20px;
+}
+.founder-quote {
+  border-left: 3px solid var(--orange);
+  padding-left: 16px;
+  font-size: 14px; font-style: italic; color: var(--gray-600);
+  line-height: 1.65;
+}
+.founder-quote::before { content: '"'; font-size: 18px; color: var(--orange); }
+.founder-quote::after { content: '"'; font-size: 18px; color: var(--orange); }
+
+/* ── Roadmap (mercado / inversores) ───────────────────────────────── */
+.roadmap-section { background: white; border-bottom: 1px solid var(--gray-100); }
+
+.roadmap-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; margin-top: 48px; align-items: start;
+}
+.roadmap-left {}
+
+.tl-steps { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+.tl-step {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding-bottom: 28px; position: relative;
+}
+.tl-step:not(:last-child)::before {
+  content: '';
+  position: absolute; left: 15px; top: 34px; bottom: 0;
+  width: 2px; background: var(--gray-100);
+}
+.tl-circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-family: var(--font-display);
+  font-size: 13px; font-weight: 700; z-index: 1;
+}
+.tl-done { background: var(--blue); color: white; }
+.tl-now  { background: var(--orange); color: white; box-shadow: 0 0 0 4px var(--orange-light); }
+.tl-next { background: white; border: 2px solid var(--gray-200); color: var(--gray-400); }
+
+.tl-content {}
+.tl-when {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--gray-300); margin-bottom: 4px;
+}
+.tl-what {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px;
+}
+.tl-desc { font-size: 13px; color: var(--gray-500); line-height: 1.5; }
+
+.market-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.mstat {
+  background: var(--gray-50); border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg); padding: 24px 20px;
+}
+.mstat-val {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 800;
+  color: var(--blue); line-height: 1; margin-bottom: 6px;
+}
+.mstat-lbl { font-size: 13px; color: var(--gray-500); line-height: 1.5; }
+
+.funding-row {
+  margin-top: 16px;
+  background: linear-gradient(135deg, var(--blue-light), var(--orange-light));
+  border-radius: var(--radius-lg); padding: 20px 24px;
+  grid-column: 1 / -1;
+}
+.funding-row h4 {
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px;
+}
+.funding-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.fpill {
+  background: white; border: 1px solid var(--gray-200);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 12px; font-weight: 500; color: var(--gray-700);
+}
+
+/* ── CTA final ────────────────────────────────────────────────────── */
+.cta-section {
+  background: var(--blue);
+  padding: 96px 24px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -10%; right: -10%;
+  height: 200%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232,119,34,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+.cta-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); color: white;
+  font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 20px;
+  margin-bottom: 24px;
+}
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800; color: white;
+  line-height: 1.1; margin-bottom: 16px;
+}
+.cta-section h2 span { color: var(--orange); }
+.cta-section p {
+  font-size: 17px; color: rgba(255,255,255,0.7);
+  line-height: 1.65; margin-bottom: 36px;
+}
+.btn-white {
+  background: white; color: var(--blue);
+  border: none; border-radius: var(--radius-md);
+  padding: 16px 32px; font-size: 16px; font-weight: 700;
+  font-family: var(--font-body); cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+.btn-outline-white {
+  background: transparent; color: white;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius-md);
+  padding: 15px 32px; font-size: 16px; font-weight: 500;
+  font-family: var(--font-body); cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: border-color var(--transition), background var(--transition);
+  margin-left: 12px;
+}
+.btn-outline-white:hover {
+  border-color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.08);
+}
+.cta-note {
+  margin-top: 20px;
+  font-size: 13px; color: rgba(255,255,255,0.5);
+}
+.cta-note span { color: rgba(255,255,255,0.7); }
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+footer {
+  background: var(--black);
+  padding: 40px 24px;
+}
+.footer-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 800;
+  text-decoration: none;
+}
+.footer-logo .basket { color: #5B9ED6; }
+.footer-logo .iq { color: var(--orange); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-size: 13px; color: #6B7280;
+  text-decoration: none; transition: color var(--transition);
+}
+.footer-links a:hover { color: #9CA3AF; }
+.footer-copy { font-size: 12px; color: #4B5563; }
+
+/* ── Form modal ───────────────────────────────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 24px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: white; border-radius: var(--radius-xl);
+  padding: 40px; max-width: 480px; width: 100%;
+  position: relative;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--gray-100); border: none; border-radius: 50%;
+  width: 32px; height: 32px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--gray-500);
+  transition: background var(--transition);
+}
+.modal-close:hover { background: var(--gray-200); }
+.modal-box h3 {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 800; color: var(--gray-900); margin-bottom: 8px;
+}
+.modal-box p {
+  font-size: 14px; color: var(--gray-500); line-height: 1.6; margin-bottom: 28px;
+}
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--gray-700); margin-bottom: 6px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  font-size: 14px; color: var(--gray-900);
+  font-family: var(--font-body);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--blue);
+}
+.form-group textarea { min-height: 80px; resize: vertical; }
+.form-submit {
+  width: 100%; padding: 14px;
+  background: var(--blue); color: white;
+  border: none; border-radius: var(--radius-md);
+  font-size: 15px; font-weight: 700;
+  font-family: var(--font-body); cursor: pointer;
+  margin-top: 8px;
+  transition: background var(--transition), transform var(--transition);
+}
+.form-submit:hover { background: var(--blue-mid); transform: translateY(-1px); }
+.form-success {
+  display: none; text-align: center; padding: 20px 0;
+}
+.form-success .check-big {
+  width: 64px; height: 64px;
+  background: #DCFCE7; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto 16px;
+}
+.form-success h4 {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 800; color: var(--gray-900); margin-bottom: 8px;
+}
+.form-success p { font-size: 14px; color: var(--gray-500); }
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .stat-card { display: none; }
+  .wa-device { margin: 0 auto; }
+  .demo-panel.active { grid-template-columns: 1fr; }
+  .diff-grid { grid-template-columns: 1fr; }
+  .modules-grid { grid-template-columns: 1fr 1fr; }
+  .founders-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid::before { display: none; }
+  .roadmap-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .btn-outline-white { margin-left: 0; margin-top: 12px; display: block; }
+}
+@media (max-width: 480px) {
+  .modules-grid { grid-template-columns: 1fr; }
+  .market-stats { grid-template-columns: 1fr; }
+  .founder-stats { grid-template-columns: repeat(3,1fr); }
+}
+</style>
 </head>
-
 <body>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
 
-    <nav>
-        <div class="logo"><img src="assets/logo.png" alt="BasketIQ Logo" style="width: 32px; height: 32px; margin-right: 12px; border-radius: 6px;">BasketIQ</div>
-        <div class="nav-links">
-            <a href="#vision">Vision</a>
-            <a href="#zero-friction">Zero-Friction</a>
-            <a href="#security">Security & AI</a>
-            <a href="mailto:info@basketiq.io" class="btn btn-secondary" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Request Pilot</a>
+<!-- ── Navbar ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo"><span class="basket">Basket</span><span class="iq">IQ</span></a>
+    <ul class="nav-links">
+      <li><a href="#producto">El producto</a></li>
+      <li><a href="#diferencias">Por qué BasketIQ</a></li>
+      <li><a href="#equipo">El equipo</a></li>
+      <li><a href="#mercado">Inversores</a></li>
+    </ul>
+    <a href="#piloto" class="nav-cta" onclick="openModal()">Solicitar acceso al piloto</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+      <circle cx="600" cy="300" r="220" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="0" y1="300" x2="1200" y2="300" stroke="#000" stroke-width="1.5"/>
+      <rect x="0" y="80" width="200" height="440" fill="none" stroke="#000" stroke-width="1.5"/>
+      <rect x="1000" y="80" width="200" height="440" fill="none" stroke="#000" stroke-width="1.5"/>
+      <rect x="0" y="180" width="80" height="240" fill="none" stroke="#000" stroke-width="1.5"/>
+      <rect x="1120" y="180" width="80" height="240" fill="none" stroke="#000" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="pulse"></span>
+        Piloto activo — Madrid 2026
+      </div>
+      <h1>El asistente de <span class="blue">IA</span> para entrenadores de <span class="orange">baloncesto</span></h1>
+      <p class="hero-sub">Por WhatsApp. Sin apps nuevas. Planifica sesiones con contexto real de tu equipo, genera crónicas en minutos y lleva el conocimiento de élite a cualquier club de base.</p>
+      <div class="hero-ctas">
+        <a href="#piloto" class="btn-primary" onclick="openModal(); return false;">Solicitar acceso al piloto</a>
+        <a href="#producto" class="btn-secondary">Ver cómo funciona</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-dot"></span>
+        Primer club partner activo · CB Villanueva de la Cañada · Madrid
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="wa-device">
+        <div class="wa-top">
+          <div class="wa-top-avatar">IQ</div>
+          <div>
+            <div class="wa-top-name">BasketIQ</div>
+            <div class="wa-top-status">en línea</div>
+          </div>
         </div>
-    </nav>
-
-    <main>
-        <section class="hero">
-            <div class="badge">Cloud-Native AI Innovation ✨</div>
-            <h1>The first <span>Zero-Friction</span><br>AI Basketball Academy</h1>
-            <p class="subtitle">Revolutionizing club methodology with Generative AI. Process voice notes, automate technical planning, and bridge the gap between elite coaching and grassroots development.
-            </p>
-
-            <div class="cta-group">
-                <a href="mailto:ceo@basketiq.io" class="btn btn-primary">Try the Pilot Profile</a>
-                <a href="#vision" class="btn btn-secondary">Our Vision</a>
+        <div class="wa-body">
+          <div class="bubble-out">Necesito ejercicios para mañana, defensa y transiciones</div>
+          <div class="wa-time">16:15</div>
+          <div class="bubble-in">
+            <div class="bubble-context">📊 Contexto detectado</div>
+            <div>Sub-14 · Miércoles 18:00h — 3 semanas en defensa individual. Objetivo del mes: transiciones def-ataque.</div>
+          </div>
+          <div class="bubble-in">
+            <div class="bubble-tag">BasketIQ · Progresión sugerida</div>
+            Calentamiento (10'): Desplazamientos + sprint<br>
+            Drill 1 (15'): 1c1 → contraataque 1c0<br>
+            Drill 2 (20'): 2c2 → rebote def → 2c1<br>
+            Drill 3 (15'): 3c3 media pista<br>
+            Juego (25'): 5c5 con bonus transición
+            <div class="bubble-check">
+              <span>✓ Conecta con trabajo previo de defensa</span>
+              <span>✓ Progresión lógica: 1c1 → 2c2 → 5c5</span>
             </div>
-        </section>
-
-        <section class="partners" style="margin: 4rem 0; opacity: 1;">
-            <h4 style="font-size: 0.7rem; letter-spacing: 5px; color: rgba(255,255,255,0.5); text-transform: uppercase;">Planned Multi-Cloud Infrastructure</h4>
-            <div class="partner-grid" style="margin-top: 2rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
-                <div class="partner-item tech-pill">☁️ AWS Bedrock</div>
-                <div class="partner-item tech-pill">🤖 Google Vertex AI</div>
-                <div class="partner-item tech-pill">⚡ Azure OpenAI</div>
-                <div class="partner-item tech-pill">🧠 Neo4j Graph DB</div>
-            </div>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2rem; font-style: italic; max-width: 600px; margin-left: auto; margin-right: auto;">"Engineered for provider-resilience and multi-model performance optimization."</p>
-        </section>
-
-        <style>
-            .tech-pill {
-                font-size: 0.9rem; 
-                border: 1px solid var(--glass-border); 
-                padding: 10px 20px; 
-                border-radius: 12px; 
-                background: rgba(255,255,255,0.03);
-                transition: all 0.3s ease;
-                cursor: default;
-            }
-            .tech-pill:hover {
-                background: rgba(59, 130, 246, 0.1);
-                border-color: var(--accent-primary);
-                transform: translateY(-2px);
-                box-shadow: 0 10px 20px rgba(59, 130, 246, 0.15);
-            }
-        </style>
-
-        <section class="features" id="zero-friction">
-            <!-- Feature 1: Voice -->
-            <div class="glass-card">
-                <div class="feature-text">
-                    <h3>Voice-to-Methodology Engine</h3>
-                    <p>Coaches just talk. Our proprietary AI interprets game summaries and instantly maps them to your club's technical DNA, creating structured progressions without manual entry.</p>
-                    <p style="font-size: 0.95rem; border-left: 3px solid var(--accent-primary); padding-left: 1rem; color: #fff;">Integrated with WhatsApp. No new apps to learn.</p>
-                </div>
-                <div class="mockup">
-                    <div class="chat-bubble">"We dominated the 1st quarter with 1-3-1 pressure. Hugo was key."</div>
-                    <div class="ai-response">
-                        <strong>✨ AI Analysis Ready</strong>
-                        Successful defensive execution (1-3-1) detected. Metrical update for Player Hugo (#Scoring). Draft chronicle sent to social admin.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Feature 2: Technology (Security & Deep Tech) -->
-            <div class="glass-card" id="security">
-                <div class="mockup" style="border-right: 4px solid var(--accent-primary);">
-                     <div class="ai-response" style="width: 100%; border-color: #34d399;">
-                        <strong>🔬 Knowledge Graph Reasoning</strong>
-                        Mapping '1-3-1 Zone' to Pedagogical Ontology (Level 3). Recommendation: Pivot to 'Double High Screen' drills to maintain technical homogeneity.
-                        <div class="tags">
-                            <span class="tag">#GraphRAG</span>
-                            <span class="tag">#Multi-Cloud</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="feature-text">
-                    <h3>Enterprise Security & Graph-RAG</h3>
-                    <p>We don't just "chat" with AI. BasketIQ leverages a specialized <strong>Graph Database</strong> with high-availability infrastructure. Our orchestration layer supports <strong>Claude, GPT, and Gemini</strong>, ensuring the best model is used for every basketball query.</p>
-                    <p style="font-size: 0.95rem; border-left: 3px solid #10b981; padding-left: 1rem; color: #fff;">Privacy-first architecture, cloud-agnostic and SOC2-ready.</p>
-                </div>
-            </div>
-
-            <!-- Feature 3: Vision & Mission (Democratization) -->
-            <div class="glass-card" id="vision" style="background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(59, 130, 246, 0.05));">
-                <div class="feature-text">
-                    <h3>Democratizing Elite Pedagogy</h3>
-                    <p>We believe the best technical knowledge shouldn't be locked inside pro academies. Our mission is to give every grassroots club the same methodological "IQ" as the world's top organizations.</p>
-                </div>
-                <div class="feature-text" style="padding-left: 2rem; border-left: 1px solid var(--glass-border);">
-                    <h3>Built by Coaches, for Coaches</h3>
-                    <p>Founded by <strong>Juan J. del Campo</strong>, Multi-Cloud Architecture Expert (Santander, Sony) and certified Basketball Coach (Nivel II). Tech excellence meets field passion.</p>
-                    <a href="https://www.linkedin.com/in/juan-jose-del-campo-61a24517/" target="_blank" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.6rem 1.2rem;">LinkedIn Profile</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-logo logo"><img src="assets/logo.png" alt="BasketIQ" style="width: 24px; height: 24px; margin-right: 8px; border-radius: 4px; opacity: 0.8;">BasketIQ</div>
-        <p style="color: var(--text-muted); max-width: 400px; margin: 0 auto;">Equipping the next generation of players and coaches with artificial intelligence.</p>
-        <div class="footer-links" aria-label="Legal and contact links">
-            <a href="mailto:info@basketiq.io" id="footer-contact-link">info@basketiq.io</a>
-            <a href="#" id="privacy-policy-link">Privacy Policy</a>
-            <a href="#" id="terms-service-link">Terms of Service</a>
+          </div>
+          <div class="wa-time">16:16</div>
         </div>
-        <p class="copy">&copy; 2026 IQ Sports Tech S.L. All rights reserved.</p>
-    </footer>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div>
+          <div class="stat-val">3h → 2min</div>
+          <div class="stat-lbl">Planificación semanal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Partner strip ── -->
+<div class="partner-strip">
+  <div class="partner-inner">
+    <span class="partner-label">Club partner activo</span>
+    <div class="partner-pill">
+      <span class="live"></span>
+      CB Villanueva de la Cañada — Piloto 2026-2027 · Madrid
+    </div>
+  </div>
+</div>
+
+<!-- ── Problema ── -->
+<section class="problem-section section" id="problema">
+  <div class="container">
+    <div class="eyebrow">El problema</div>
+    <div class="section-title">Los entrenadores de base llevan el club en el bolsillo. <span class="blue">Sin apoyo.</span></div>
+    <p class="section-sub">Voluntarios o con contratos mínimos, gestionan equipos, familias, planificaciones y comunicación. Solos, sin herramientas y sin tiempo.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">⏰</div>
+        <h4>3-5 horas semanales en planificación</h4>
+        <p>Buscar ejercicios, estructurar sesiones, adaptar a la categoría y al nivel. Cada semana desde cero.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💬</div>
+        <h4>Familias sin información a tiempo</h4>
+        <p>Crónicas que llegan el lunes. Padres que preguntan qué pasó en el partido del sábado.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🧠</div>
+        <h4>Conocimiento de élite inaccesible</h4>
+        <p>Los protocolos de FIBA, FEB, NSCA y USA Basketball no llegan a los clubes de base.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔄</div>
+        <h4>Sin memoria de temporada</h4>
+        <p>No hay registro del progreso del equipo. Las progresiones se rompen. El conocimiento se pierde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Demo del producto ── -->
+<section class="demo-section section" id="producto">
+  <div class="container">
+    <div class="eyebrow">El producto</div>
+    <div class="section-title">BasketIQ vive donde ya trabajas: <span class="blue">WhatsApp.</span></div>
+    <p class="section-sub">No es un chatbot genérico. Es un asistente que conoce el historial de cada equipo y responde con el contexto real de tu temporada.</p>
+
+    <div class="demo-tabs">
+      <button class="demo-tab active" onclick="showDemo(0, this)">Planificación con contexto</button>
+      <button class="demo-tab" onclick="showDemo(1, this)">Crónicas automáticas</button>
+      <button class="demo-tab" onclick="showDemo(2, this)">Feedback y ajuste</button>
+      <button class="demo-tab" onclick="showDemo(3, this)">Preparación física</button>
+    </div>
+
+    <div class="demo-panels">
+
+      <!-- Panel 0: Planificación -->
+      <div class="demo-panel active">
+        <div class="demo-phone">
+          <div class="demo-wa-top">
+            <div class="demo-wa-avatar">IQ</div>
+            <div>
+              <div class="demo-wa-name">BasketIQ</div>
+              <div class="demo-wa-status">en línea</div>
+            </div>
+          </div>
+          <div class="demo-wa-body">
+            <div class="bubble-out">Necesito ejercicios para mañana, defensa y transiciones</div>
+            <div class="bubble-in">
+              <div class="bubble-context">📊 Contexto detectado</div>
+              Sub-14 · Miércoles 18:00h — Llevas 3 semanas en defensa individual. Objetivo del mes: transiciones def-ataque.
+            </div>
+            <div class="bubble-in">
+              <div class="bubble-tag">BasketIQ · Progresión sugerida</div>
+              Calentamiento (10'): Desplazamientos + sprint<br>
+              Drill 1 (15'): 1c1 → contraataque 1c0<br>
+              Drill 2 (20'): 2c2 → transición 2c1<br>
+              Drill 3 (15'): 3c3 media pista<br>
+              Juego (25'): 5c5 bonus transición
+              <div class="bubble-check">
+                <span>✓ Conecta con trabajo previo</span>
+                <span>✓ Progresión lógica 1c1→5c5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-text">
+          <h3>No es un catálogo de ejercicios. Es contexto.</h3>
+          <p class="kicker">BasketIQ conoce qué ha trabajado tu equipo, cuándo y cómo. Cada respuesta parte del historial real de tu temporada, no de una búsqueda genérica.</p>
+          <ul class="demo-bullets">
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Progresiones coherentes semana a semana, sin repetir ni saltarse pasos
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Contexto detectado automáticamente: categoría, fase de temporada, objetivos
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Ontología propia de +2.000 conceptos de baloncesto — FIBA, FEB, USA Basketball
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Sin alucinaciones: cada respuesta tiene fuente y trazabilidad
+            </li>
+          </ul>
+          <div class="demo-arg">
+            <strong>Argumento clave:</strong> No da ejercicios del catálogo general. Da la progresión lógica basada en lo que ya habéis trabajado. Es como tener un segundo entrenador que lleva el historial de cada equipo.
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Crónicas -->
+      <div class="demo-panel">
+        <div class="demo-phone">
+          <div class="demo-wa-top">
+            <div class="demo-wa-avatar">IQ</div>
+            <div>
+              <div class="demo-wa-name">BasketIQ</div>
+              <div class="demo-wa-status">en línea</div>
+            </div>
+          </div>
+          <div class="demo-wa-body">
+            <div class="bubble-out">🎤 [Audio 1:34] "Crónica Sub-14: Victoria 68-54 vs CB Las Rozas. Gran defensa. Pablo #7 con 18 pts, Marcos #12 con 8 asistencias. Pérdidas en el tercer cuarto."</div>
+            <div class="bubble-in">
+              <div class="bubble-tag">BasketIQ · Generando crónica...</div>
+              ⏳ Procesando audio y contexto...
+            </div>
+            <div class="bubble-in">
+              <div class="bubble-tag">✓ Crónica generada</div>
+              <strong>Victoria del Sub-14 ante CB Las Rozas (68-54)</strong><br><br>
+              Gran jornada para nuestro Sub-14 que suma su tercera victoria consecutiva. El equipo mostró una solidez defensiva destacable.<br><br>
+              🔥 Pablo #7: 18 puntos · MVP<br>
+              🎯 Marcos #12: 8 asistencias<br><br>
+              ✓ Lista para WhatsApp familias<br>
+              ✓ Versión para redes con hashtags
+            </div>
+          </div>
+        </div>
+        <div class="demo-text">
+          <h3>De audio de 2 minutos a crónica completa.</h3>
+          <p class="kicker">El entrenador dicta en el coche camino a casa. BasketIQ procesa el audio y genera una crónica lista para enviar a las familias esa misma noche.</p>
+          <ul class="demo-bullets">
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Dictado de voz libre, sin estructura — la IA organiza el contenido
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Versión para grupo de WhatsApp de familias y versión para redes sociales
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Destaca jugadores, resultados y puntos de mejora automáticamente
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Las familias reciben información esa noche, no el lunes
+            </li>
+          </ul>
+          <div class="demo-arg">
+            <strong>Ahorro real:</strong> 1 hora de redacción por partido → 2 minutos. Mejora el engagement de familias y construye la imagen del club sin esfuerzo extra.
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Feedback -->
+      <div class="demo-panel">
+        <div class="demo-phone">
+          <div class="demo-wa-top">
+            <div class="demo-wa-avatar">IQ</div>
+            <div>
+              <div class="demo-wa-name">BasketIQ</div>
+              <div class="demo-wa-status">en línea</div>
+            </div>
+          </div>
+          <div class="demo-wa-body">
+            <div class="bubble-out">El drill de 2c2 con transición fue muy caótico, los chicos no entendían cuándo empezaba la transición</div>
+            <div class="bubble-in">
+              <div class="bubble-tag">BasketIQ · Registro y ajuste</div>
+              Registrado: "2c2→transición: caótico, falta claridad en inicio"<br><br>
+              Ajuste para próxima sesión:<br>
+              · Señal clara: rebote defensivo = START<br>
+              · Simplificar: media pista primero<br>
+              · Regresión: hacer 2c1 antes del 2c2
+            </div>
+            <div class="bubble-out">¿Y para la semana que viene?</div>
+            <div class="bubble-in">
+              <div class="bubble-tag">BasketIQ · Plan ajustado</div>
+              Lunes: 2c1 controlado (ventaja)<br>
+              Miércoles: 2c2 media pista + señal<br>
+              Viernes: si funciona → pista completa<br><br>
+              📊 No avanzamos hasta dominar el paso anterior.
+            </div>
+          </div>
+        </div>
+        <div class="demo-text">
+          <h3>La programación que aprende de la cancha.</h3>
+          <p class="kicker">El entrenador registra lo que funcionó y lo que no. BasketIQ ajusta las próximas sesiones automáticamente. No se repiten errores.</p>
+          <ul class="demo-bullets">
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Feedback post-sesión registrado y procesado automáticamente
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Ajuste inmediato de la programación de la semana siguiente
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Memoria acumulada de la temporada: el sistema sabe lo que ya intentasteis
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              El conocimiento del equipo queda documentado, no se pierde
+            </li>
+          </ul>
+          <div class="demo-arg">
+            <strong>Ciclo de mejora continua:</strong> Planificas → Ejecutas → Registras → IA ajusta. El entrenador no empieza de cero cada semana.
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Física -->
+      <div class="demo-panel">
+        <div class="demo-phone">
+          <div class="demo-wa-top">
+            <div class="demo-wa-avatar">IQ</div>
+            <div>
+              <div class="demo-wa-name">BasketIQ</div>
+              <div class="demo-wa-status">en línea</div>
+            </div>
+          </div>
+          <div class="demo-wa-body">
+            <div class="bubble-out">Necesito trabajo físico específico para Sub-16 en pretemporada</div>
+            <div class="bubble-in">
+              <div class="bubble-tag">BasketIQ · Prep. Física Sub-16</div>
+              Aeróbico: Intervalos (30"/30" x8 series)<br>
+              Fuerza tren inf.: Sentadillas, lunges (3x12)<br>
+              Core: Planks, russian twist (3x30")<br>
+              Agilidad: Escalera + cambios dirección<br><br>
+              ⚠️ Sub-16: fuerza supervisada ✓<br>
+              Ratio: 60% aeróbico · 30% fuerza · 10% flex
+            </div>
+            <div class="bubble-out">¿Y para Sub-12? Tengo ese equipo también</div>
+            <div class="bubble-in">
+              <div class="bubble-tag">BasketIQ · Prep. Física Sub-12</div>
+              Sub-12 es diferente — prioridad en desarrollo motor:<br><br>
+              Juegos aeróbicos: Relevos, pilla-pilla<br>
+              Coordinación: Comba, saltos a una pierna<br>
+              Fuerza corporal: Animales (rana, oso, cangrejo)<br><br>
+              ❌ NO fuerza con cargas — demasiado jóvenes<br>
+              ✓ Protocolo OMS + NSCA integrado
+            </div>
+          </div>
+        </div>
+        <div class="demo-text">
+          <h3>Protocolos de élite aplicados a cada edad.</h3>
+          <p class="kicker">BasketIQ integra los estándares de OMS, NSCA, USA Basketball y FIBA. Aplica automáticamente el criterio correcto según la categoría — sin que el entrenador tenga que conocerlos.</p>
+          <ul class="demo-bullets">
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Protocolos diferenciados por categoría: Sub-10, Sub-12, Sub-14, Sub-16, Sub-18
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Prevención de errores que pueden causar lesiones por trabajo inadecuado a la edad
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Fuentes oficiales auditables: OMS, NSCA, USA Basketball, Swedish Framework
+            </li>
+            <li>
+              <div class="dbullet"><div class="dbullet-dot"></div></div>
+              Aplicación automática — el entrenador pregunta, la IA sabe qué aplica
+            </li>
+          </ul>
+          <div class="demo-arg">
+            <strong>Sin riesgo:</strong> Un entrenador de base no tiene por qué conocer los protocolos NSCA. BasketIQ los lleva integrados y aplica el criterio correcto según la categoría.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /demo-panels -->
+  </div>
+</section>
+
+<!-- ── Por qué BasketIQ es diferente ── -->
+<section class="diff-section section" id="diferencias">
+  <div class="container">
+    <div class="eyebrow">Posicionamiento competitivo</div>
+    <div class="section-title">No es ChatGPT con una pelota de <span class="orange">baloncesto.</span></div>
+    <p class="section-sub">Es el primer asistente de IA construido específicamente para el baloncesto de base, con ontología propia y sin alucinaciones.</p>
+
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-head">
+          <div class="diff-vs-icon">🤖</div>
+          <div class="diff-vs-label">vs ChatGPT / IA genérica</div>
+        </div>
+        <div class="diff-rows">
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Alucina ejercicios — cita drills que no existen</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Sin conocimiento de baloncesto — respuestas genéricas</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Sin contexto de tu equipo — empieza de cero cada vez</div>
+          <div class="diff-row good"><span class="diff-icon">✓</span> BasketIQ: Ontología propia + historial acumulado + cero alucinaciones</div>
+        </div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-head">
+          <div class="diff-vs-icon">▶️</div>
+          <div class="diff-vs-label">vs YouTube / Hudl / Vídeo</div>
+        </div>
+        <div class="diff-rows">
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Horas buscando un solo ejercicio entre miles de vídeos</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Calidad variable, sin estructura metodológica</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Solo ves — no puedes preguntar ni refinar</div>
+          <div class="diff-row good"><span class="diff-icon">✓</span> BasketIQ: Progresiones estructuradas + conversación + contexto</div>
+        </div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-head">
+          <div class="diff-vs-icon">📋</div>
+          <div class="diff-vs-label">vs Cursos FEB / Federación</div>
+        </div>
+        <div class="diff-rows">
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Contenido estático — el mismo curso para todos</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> €300–1.500 · Disponible una vez al año</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> No contesta "mi problema específico del Sub-12 hoy"</div>
+          <div class="diff-row good"><span class="diff-icon">✓</span> BasketIQ: Disponible 24h · Actualizado continuamente · Contextual</div>
+        </div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-head">
+          <div class="diff-vs-icon">📱</div>
+          <div class="diff-vs-label">vs SaaS de gestión (TeamSnap, etc.)</div>
+        </div>
+        <div class="diff-rows">
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Solo administración — pagos, convocatorias, sin conocimiento</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> Sin IA, sin asistencia de coaching</div>
+          <div class="diff-row bad"><span class="diff-icon">✗</span> App nueva — fricción de adopción para todo el club</div>
+          <div class="diff-row good"><span class="diff-icon">✓</span> BasketIQ: IA-first · WhatsApp · Cero migración necesaria</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="first-mover">
+      <span class="fm-badge">PRIMER MOVEDOR</span>
+      <p>No existe ningún asistente de IA para baloncesto en Europa. <span>2.847 clubes en España · 35.000+ en Europa.</span> El mercado está vacío.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Módulos ── -->
+<section class="modules-section section" id="modulos">
+  <div class="container">
+    <div class="eyebrow">Funcionalidades</div>
+    <div class="section-title">Todo lo que un club necesita, <span class="blue">en un solo asistente.</span></div>
+    <p class="section-sub">Seis áreas funcionales que cubren el ciclo completo del entrenador y el club. Disponibles de forma progresiva durante el piloto.</p>
+
+    <div class="modules-grid">
+      <div class="module-card featured">
+        <div class="mod-icon">🏀</div>
+        <h4>Asistente del entrenador</h4>
+        <p>Planificación de sesiones con contexto acumulado, progresiones inteligentes, preparación física adaptada a la edad y gestión de asistencias.</p>
+        <span class="mod-badge badge-live">Piloto activo</span>
+      </div>
+      <div class="module-card featured">
+        <div class="mod-icon">📅</div>
+        <h4>Planificación estratégica</h4>
+        <p>Temporada completa con periodización, macrociclos coherentes y recordatorios automáticos. De pretemporada a play-offs.</p>
+        <span class="mod-badge badge-live">Piloto activo</span>
+      </div>
+      <div class="module-card featured">
+        <div class="mod-icon">📢</div>
+        <h4>Comunicación</h4>
+        <p>Crónicas post-partido automatizadas desde audio, plantillas para familias, protocolo de gestión de conflictos.</p>
+        <span class="mod-badge badge-live">Piloto activo</span>
+      </div>
+      <div class="module-card">
+        <div class="mod-icon">📊</div>
+        <h4>Scouting y análisis</h4>
+        <p>Informes de rivales, integración LiveStats/FIBA, shot charts y análisis de eficiencia por quinteto.</p>
+        <span class="mod-badge badge-soon">Q3 2026</span>
+      </div>
+      <div class="module-card">
+        <div class="mod-icon">👥</div>
+        <h4>Gestión de jugadores</h4>
+        <p>Fichas técnicas, planes de desarrollo individual y seguimiento de progreso trimestral. RGPD compliant.</p>
+        <span class="mod-badge badge-soon">Q3 2026</span>
+      </div>
+      <div class="module-card">
+        <div class="mod-icon">🎓</div>
+        <h4>Desarrollo de staff</h4>
+        <p>Formación continua, rúbricas de observación y biblioteca curada para elevar la calidad técnica del club.</p>
+        <span class="mod-badge badge-soon">Q4 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cómo funciona ── -->
+<section class="how-section section-sm" id="como">
+  <div class="container">
+    <div class="eyebrow">Cómo funciona</div>
+    <div class="section-title" style="margin-bottom: 0;">Cuatro pasos. Sin fricción.</div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num s1">1</div>
+        <h4>Tu club entra al piloto</h4>
+        <p>Te añadimos a WhatsApp Business. Sin descargas, sin cuentas nuevas, sin configuración técnica.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num s2">2</div>
+        <h4>Presentamos la plataforma</h4>
+        <p>Onboarding de 30 minutos con los fundadores. Cargamos el contexto de tu temporada.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num s3">3</div>
+        <h4>Empiezas a usarlo</h4>
+        <p>El primer entrenador escribe. La IA responde con el contexto de tu equipo. El resto llega solo.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num s4">4</div>
+        <h4>El sistema aprende</h4>
+        <p>Cada sesión, cada feedback, cada partido mejora las respuestas. La IA crece con tu club.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Fundadores ── -->
+<section class="founders-section section" id="equipo">
+  <div class="container">
+    <div class="eyebrow">El equipo</div>
+    <div class="section-title founders-intro">Dos fundadores. El <span class="blue">binomio</span> que necesita esta empresa.</div>
+    <p class="section-sub founders-intro">Juan José construye la tecnología. Alejandro la lleva al mercado. Juntos cubren el único binomio que importa en una startup: producto y comercialización.</p>
+
+    <div class="founders-grid">
+
+      <!-- Juan José -->
+      <div class="founder-card">
+        <div class="founder-header">
+          <div class="founder-avatar av-blue">JJ</div>
+          <div>
+            <div class="founder-name">Juan José del Campo</div>
+            <div class="founder-role">CEO & Co-Founder</div>
+            <span class="founder-role-badge">Tecnología & Visión</span>
+          </div>
+        </div>
+        <div class="founder-body">
+          <p class="founder-bio">Ingeniero con más de 15 años liderando transformaciones tecnológicas globales — Banco Santander, ING, Sony/Lumata. Entrenador federado Nivel II especializado en categorías de base y candidato a Entrenador Superior. Creador de Spain-NextGen.com. Stack: AWS, Azure, GCP, Kubernetes, GenAI, Neo4j, MongoDB.</p>
+          <div class="founder-stats">
+            <div class="fstat">
+              <div class="fstat-val blue">+15</div>
+              <div class="fstat-lbl">años en tech</div>
+            </div>
+            <div class="fstat">
+              <div class="fstat-val blue">Niv. II</div>
+              <div class="fstat-lbl">Entrenador FEB</div>
+            </div>
+            <div class="fstat">
+              <div class="fstat-val blue">3</div>
+              <div class="fstat-lbl">clouds dominados</div>
+            </div>
+          </div>
+          <div class="founder-tags">
+            <span class="ftag">Banco Santander</span>
+            <span class="ftag">ING · Sony</span>
+            <span class="ftag">AWS · Azure · GCP</span>
+            <span class="ftag">Neo4j · GenAI</span>
+            <span class="ftag">Scrum Master CSM</span>
+          </div>
+          <div class="founder-quote">Cualquier entrenador de base merece acceso al mismo conocimiento que tiene un equipo ACB. BasketIQ es esa palanca.</div>
+        </div>
+      </div>
+
+      <!-- Alejandro -->
+      <div class="founder-card">
+        <div class="founder-header">
+          <div class="founder-avatar av-orange">AG</div>
+          <div>
+            <div class="founder-name">Alejandro García</div>
+            <div class="founder-role">CCO & Co-Founder</div>
+            <span class="founder-role-badge" style="background: var(--orange-light); color: var(--orange);">Comercial & GTM</span>
+          </div>
+        </div>
+        <div class="founder-body">
+          <p class="founder-bio">24 años construyendo máquinas comerciales desde cero en cuatro continentes. Ha llevado IoT/AI de 0 a +2.000% ARR en Kalmar, abierto 6 mercados en KONE con clientes como Google, Primark y Lidl, y fundado HelppoExports en Helsinki. Investor & Advisor en Text Radar (AI LegalTech). MBA en Transformación de Negocio.</p>
+          <div class="founder-stats">
+            <div class="fstat">
+              <div class="fstat-val orange">+2000%</div>
+              <div class="fstat-lbl">ARR desde cero</div>
+            </div>
+            <div class="fstat">
+              <div class="fstat-val orange">6</div>
+              <div class="fstat-lbl">mercados abiertos</div>
+            </div>
+            <div class="fstat">
+              <div class="fstat-val orange">4</div>
+              <div class="fstat-lbl">continentes</div>
+            </div>
+          </div>
+          <div class="founder-tags">
+            <span class="ftag">Kalmar · KONE</span>
+            <span class="ftag">HelppoExports</span>
+            <span class="ftag">Text Radar (AI)</span>
+            <span class="ftag">XaaS / SaaS GTM</span>
+            <span class="ftag">MBA Transformación</span>
+          </div>
+          <div class="founder-quote">Los inversores no solo apuestan por una idea — apuestan por quien la ejecuta. He construido P&L desde cero y convertido tecnología en ingresos reales en cuatro continentes. Eso es lo que traigo a BasketIQ.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Mercado & Roadmap (inversores) ── -->
+<section class="roadmap-section section" id="mercado">
+  <div class="container">
+    <div class="eyebrow">Mercado & Tracción</div>
+    <div class="section-title">Un mercado europeo <span class="blue">sin solución equivalente.</span></div>
+    <p class="section-sub">Para inversores e instituciones que quieran conocer la dimensión del proyecto.</p>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-left">
+        <div class="section-title" style="font-size: 22px; margin-bottom: 8px;">Hoja de ruta</div>
+        <p style="font-size: 14px; color: var(--gray-500); margin-bottom: 0;">Del piloto al liderazgo europeo.</p>
+        <div class="tl-steps">
+          <div class="tl-step">
+            <div class="tl-circle tl-done">✓</div>
+            <div class="tl-content">
+              <div class="tl-when">Completado</div>
+              <div class="tl-what">MVP funcional</div>
+              <div class="tl-desc">Producto validado internamente con casos de uso reales y ontología de +2.000 conceptos.</div>
+            </div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-circle tl-now">→</div>
+            <div class="tl-content">
+              <div class="tl-when">Ahora · 2026</div>
+              <div class="tl-what">Piloto activo — CB Villanueva</div>
+              <div class="tl-desc">Primer club partner. Validación real con entrenadores. Métricas de uso, NPS y ahorro de tiempo.</div>
+            </div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-circle tl-next">3</div>
+            <div class="tl-content">
+              <div class="tl-when">Oct – Nov 2026</div>
+              <div class="tl-what">Competiciones startup</div>
+              <div class="tl-desc">South Summit · Valencia Digital Summit · Santander X. Visibilidad, validación externa y pipeline inversor.</div>
+            </div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-circle tl-next">4</div>
+            <div class="tl-content">
+              <div class="tl-when">Nov 2026</div>
+              <div class="tl-what">EU EIC Accelerator</div>
+              <div class="tl-desc">Propuesta al European Innovation Council. Hasta €2,5M en financiación no dilutiva para escalar Europa.</div>
+            </div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-circle tl-next">5</div>
+            <div class="tl-content">
+              <div class="tl-when">2027</div>
+              <div class="tl-what">Expansión europea</div>
+              <div class="tl-desc">Alemania, Francia, Italia. 500 clubes. Partnerships con federaciones FIBA Europe.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="market-stats">
+          <div class="mstat">
+            <div class="mstat-val">2.847</div>
+            <div class="mstat-lbl">clubes de baloncesto en España</div>
+          </div>
+          <div class="mstat">
+            <div class="mstat-val">35K+</div>
+            <div class="mstat-lbl">clubes en Europa</div>
+          </div>
+          <div class="mstat">
+            <div class="mstat-val">€0</div>
+            <div class="mstat-lbl">soluciones de IA comparables en Europa hoy</div>
+          </div>
+          <div class="mstat">
+            <div class="mstat-val">2M+</div>
+            <div class="mstat-lbl">jugadores federados en España</div>
+          </div>
+          <div class="funding-row">
+            <h4>Instrumentos de financiación en curso</h4>
+            <div class="funding-pills">
+              <span class="fpill">Madrid Emprende 2026</span>
+              <span class="fpill">CDTI Neotec</span>
+              <span class="fpill">EU EIC Accelerator</span>
+              <span class="fpill">ENISA</span>
+              <span class="fpill">South Summit</span>
+              <span class="fpill">Santander X</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Final ── -->
+<section class="cta-section" id="piloto">
+  <div class="cta-inner">
+    <div class="cta-badge">
+      <span>🏀</span>
+      Piloto 2026 — Plazas limitadas
+    </div>
+    <h2>Tu club puede ser <span>de los primeros.</span></h2>
+    <p>Estamos seleccionando los clubs que formarán parte del piloto 2026. Cada club que entra contribuye a construir el mejor asistente de baloncesto de España.</p>
+    <a href="#" class="btn-white" onclick="openModal(); return false;">Solicitar acceso al piloto</a>
+    <a href="mailto:info@basketiq.io" class="btn-outline-white">Hablar con el equipo</a>
+    <p class="cta-note">
+      <span>Sin compromiso de pago</span> · Acceso completo al piloto · Soporte directo con los fundadores
+    </p>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo"><span class="basket">Basket</span><span class="iq">IQ</span></a>
+    <div class="footer-links">
+      <a href="#">Política de privacidad</a>
+      <a href="#">Aviso legal</a>
+      <a href="mailto:info@basketiq.io">info@basketiq.io</a>
+    </div>
+    <span class="footer-copy">© 2026 IQ Sports Tech S.L. · Madrid, España</span>
+  </div>
+</footer>
+
+<!-- ── Modal formulario ── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="form-content">
+      <h3>Solicitar acceso al piloto</h3>
+      <p>Cuéntanos un poco sobre tu club. Nos pondremos en contacto en menos de 48 horas.</p>
+      <div class="form-group">
+        <label>Nombre y apellidos</label>
+        <input type="text" placeholder="Ej: Carlos Martínez" id="f-nombre">
+      </div>
+      <div class="form-group">
+        <label>Club o entidad</label>
+        <input type="text" placeholder="Ej: CB Alcobendas" id="f-club">
+      </div>
+      <div class="form-group">
+        <label>Email de contacto</label>
+        <input type="email" placeholder="carlos@cbejemplo.es" id="f-email">
+      </div>
+      <div class="form-group">
+        <label>¿Cuántos equipos tiene tu club?</label>
+        <select id="f-equipos">
+          <option value="">Selecciona</option>
+          <option>1-3 equipos</option>
+          <option>4-8 equipos</option>
+          <option>9-15 equipos</option>
+          <option>Más de 15 equipos</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>¿Cuál es vuestro mayor dolor hoy? (opcional)</label>
+        <textarea placeholder="Ej: Perdemos mucho tiempo planificando y las crónicas no salen a tiempo..." id="f-dolor"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Enviar solicitud →</button>
+    </div>
+    <div class="form-success" id="form-success">
+      <div class="check-big">✅</div>
+      <h4>¡Solicitud recibida!</h4>
+      <p>Nos pondremos en contacto contigo en menos de 48 horas. Bienvenido al piloto de BasketIQ.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Modal */
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+/* Form submit */
+function submitForm() {
+  var nombre = document.getElementById('f-nombre').value.trim();
+  var email  = document.getElementById('f-email').value.trim();
+  var club   = document.getElementById('f-club').value.trim();
+  if (!nombre || !email || !club) {
+    alert('Por favor rellena al menos nombre, club y email.');
+    return;
+  }
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+
+/* Demo tabs */
+function showDemo(idx, btn) {
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.demo-panel')[idx].classList.add('active');
+}
+
+/* Smooth scroll for anchor links */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
 </body>
+</html>
