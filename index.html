@@ -3,36 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BasketIQ — El asistente de IA para entrenadores de baloncesto</title>
-<meta name="description" content="BasketIQ es el asistente de IA para entrenadores de baloncesto de base. Planifica entrenamientos, genera crónicas y gestiona tu equipo — por WhatsApp.">
+<title>BasketIQ — Inteligencia Artificial para el Baloncesto de Base</title>
+<meta name="description" content="BasketIQ es el primer asistente de IA construido específicamente para entrenadores y clubes de baloncesto formativo. Piloto 2026 abierto — clubs, universidades e instituciones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ── Reset & Tokens ───────────────────────────────────────────────── */
+/* ── Reset & Design Tokens ─────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --blue:        #185FA5;
-  --blue-mid:    #1e75c8;
-  --blue-light:  #E6F1FB;
-  --orange:      #E87722;
-  --orange-light:#FFF3E8;
-  --black:       #0d1117;
-  --gray-900:    #111827;
-  --gray-700:    #374151;
-  --gray-500:    #6B7280;
-  --gray-300:    #D1D5DB;
-  --gray-100:    #F3F4F6;
-  --gray-50:     #F9FAFB;
-  --white:       #ffffff;
-  --radius-sm:   6px;
-  --radius-md:   10px;
-  --radius-lg:   16px;
-  --radius-xl:   24px;
-  --font-display:'Syne', sans-serif;
-  --font-body:   'DM Sans', sans-serif;
-  --transition:  0.2s ease;
+  --ink:          #0B1220;
+  --ink-soft:     #2D3748;
+  --ink-muted:    #4A5568;
+  --ink-faint:    #718096;
+  --blue:         #1B4FD8;
+  --blue-deep:    #1240B8;
+  --blue-mid:     #2563EB;
+  --blue-light:   #EBF2FF;
+  --blue-glow:    rgba(27,79,216,0.12);
+  --orange:       #E8750A;
+  --orange-light: #FFF4E8;
+  --orange-glow:  rgba(232,117,10,0.10);
+  --white:        #FFFFFF;
+  --off-white:    #F8F9FC;
+  --border:       #E2E8F0;
+  --border-strong:#CBD5E0;
+  --radius-sm:    4px;
+  --radius-md:    8px;
+  --radius-lg:    14px;
+  --radius-xl:    20px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Outfit', sans-serif;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:    0 4px 16px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:    0 12px 40px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+  --shadow-xl:    0 24px 64px rgba(0,0,0,0.13), 0 8px 16px rgba(0,0,0,0.06);
+  --t:            0.22s ease;
 }
 
 html { scroll-behavior: smooth; }
@@ -40,24 +47,16 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-body);
   background: var(--white);
-  color: var(--gray-900);
+  color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* ── Utilities ────────────────────────────────────────────────────── */
-.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-.section { padding: 88px 0; }
-.section-sm { padding: 56px 0; }
-
-.eyebrow {
-  font-family: var(--font-display);
-  font-size: 11px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.14em;
-  color: var(--orange); margin-bottom: 14px;
-  display: flex; align-items: center; gap: 8px;
-}
-.eyebrow::before {
+/* ── Layout ──────────────────────────────────────────────────────── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+.section    { padding: 64px 0; }
+.section-sm { padding: 44px 0; }
   content: ''; display: block;
   width: 24px; height: 2px; background: var(--orange);
   flex-shrink: 0;
@@ -695,77 +694,6 @@ nav {
 .founder-quote::before { content: '"'; font-size: 18px; color: var(--orange); }
 .founder-quote::after { content: '"'; font-size: 18px; color: var(--orange); }
 
-/* ── Roadmap (mercado / inversores) ───────────────────────────────── */
-.roadmap-section { background: white; border-bottom: 1px solid var(--gray-100); }
-
-.roadmap-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 48px; margin-top: 48px; align-items: start;
-}
-.roadmap-left {}
-
-.tl-steps { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
-.tl-step {
-  display: flex; gap: 20px; align-items: flex-start;
-  padding-bottom: 28px; position: relative;
-}
-.tl-step:not(:last-child)::before {
-  content: '';
-  position: absolute; left: 15px; top: 34px; bottom: 0;
-  width: 2px; background: var(--gray-100);
-}
-.tl-circle {
-  width: 32px; height: 32px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; font-family: var(--font-display);
-  font-size: 13px; font-weight: 700; z-index: 1;
-}
-.tl-done { background: var(--blue); color: white; }
-.tl-now  { background: var(--orange); color: white; box-shadow: 0 0 0 4px var(--orange-light); }
-.tl-next { background: white; border: 2px solid var(--gray-200); color: var(--gray-400); }
-
-.tl-content {}
-.tl-when {
-  font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.1em; color: var(--gray-300); margin-bottom: 4px;
-}
-.tl-what {
-  font-family: var(--font-display);
-  font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px;
-}
-.tl-desc { font-size: 13px; color: var(--gray-500); line-height: 1.5; }
-
-.market-stats {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-}
-.mstat {
-  background: var(--gray-50); border: 1px solid var(--gray-100);
-  border-radius: var(--radius-lg); padding: 24px 20px;
-}
-.mstat-val {
-  font-family: var(--font-display);
-  font-size: 32px; font-weight: 800;
-  color: var(--blue); line-height: 1; margin-bottom: 6px;
-}
-.mstat-lbl { font-size: 13px; color: var(--gray-500); line-height: 1.5; }
-
-.funding-row {
-  margin-top: 16px;
-  background: linear-gradient(135deg, var(--blue-light), var(--orange-light));
-  border-radius: var(--radius-lg); padding: 20px 24px;
-  grid-column: 1 / -1;
-}
-.funding-row h4 {
-  font-family: var(--font-display);
-  font-size: 14px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px;
-}
-.funding-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.fpill {
-  background: white; border: 1px solid var(--gray-200);
-  border-radius: 20px; padding: 6px 14px;
-  font-size: 12px; font-weight: 500; color: var(--gray-700);
-}
-
 /* ── CTA final ────────────────────────────────────────────────────── */
 .cta-section {
   background: var(--blue);
@@ -944,8 +872,7 @@ footer {
   .founders-grid { grid-template-columns: 1fr; }
   .steps-grid { grid-template-columns: 1fr 1fr; }
   .steps-grid::before { display: none; }
-  .roadmap-grid { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
+.nav-links { display: none; }
   .btn-outline-white { margin-left: 0; margin-top: 12px; display: block; }
 }
 @media (max-width: 480px) {
@@ -965,7 +892,6 @@ footer {
       <li><a href="#producto">El producto</a></li>
       <li><a href="#diferencias">Por qué BasketIQ</a></li>
       <li><a href="#equipo">El equipo</a></li>
-      <li><a href="#mercado">Inversores</a></li>
     </ul>
     <a href="#piloto" class="nav-cta" onclick="openModal()">Solicitar acceso al piloto</a>
   </div>
@@ -1045,10 +971,13 @@ footer {
 <!-- ── Partner strip ── -->
 <div class="partner-strip">
   <div class="partner-inner">
-    <span class="partner-label">Club partner activo</span>
+    <span class="partner-label">Colaboraciones activas</span>
     <div class="partner-pill">
       <span class="live"></span>
       CB Villanueva de la Cañada — Piloto 2026-2027 · Madrid
+    </div>
+    <div class="partner-pill">
+      Spain-NextGen.com
     </div>
   </div>
 </div>
@@ -1561,96 +1490,6 @@ footer {
         </div>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ── Mercado & Roadmap (inversores) ── -->
-<section class="roadmap-section section" id="mercado">
-  <div class="container">
-    <div class="eyebrow">Mercado & Tracción</div>
-    <div class="section-title">Un mercado europeo <span class="blue">sin solución equivalente.</span></div>
-    <p class="section-sub">Para inversores e instituciones que quieran conocer la dimensión del proyecto.</p>
-
-    <div class="roadmap-grid">
-      <div class="roadmap-left">
-        <div class="section-title" style="font-size: 22px; margin-bottom: 8px;">Hoja de ruta</div>
-        <p style="font-size: 14px; color: var(--gray-500); margin-bottom: 0;">Del piloto al liderazgo europeo.</p>
-        <div class="tl-steps">
-          <div class="tl-step">
-            <div class="tl-circle tl-done">✓</div>
-            <div class="tl-content">
-              <div class="tl-when">Completado</div>
-              <div class="tl-what">MVP funcional</div>
-              <div class="tl-desc">Producto validado internamente con casos de uso reales y ontología de +2.000 conceptos.</div>
-            </div>
-          </div>
-          <div class="tl-step">
-            <div class="tl-circle tl-now">→</div>
-            <div class="tl-content">
-              <div class="tl-when">Ahora · 2026</div>
-              <div class="tl-what">Piloto activo — CB Villanueva</div>
-              <div class="tl-desc">Primer club partner. Validación real con entrenadores. Métricas de uso, NPS y ahorro de tiempo.</div>
-            </div>
-          </div>
-          <div class="tl-step">
-            <div class="tl-circle tl-next">3</div>
-            <div class="tl-content">
-              <div class="tl-when">Oct – Nov 2026</div>
-              <div class="tl-what">Competiciones startup</div>
-              <div class="tl-desc">South Summit · Valencia Digital Summit · Santander X. Visibilidad, validación externa y pipeline inversor.</div>
-            </div>
-          </div>
-          <div class="tl-step">
-            <div class="tl-circle tl-next">4</div>
-            <div class="tl-content">
-              <div class="tl-when">Nov 2026</div>
-              <div class="tl-what">EU EIC Accelerator</div>
-              <div class="tl-desc">Propuesta al European Innovation Council. Hasta €2,5M en financiación no dilutiva para escalar Europa.</div>
-            </div>
-          </div>
-          <div class="tl-step">
-            <div class="tl-circle tl-next">5</div>
-            <div class="tl-content">
-              <div class="tl-when">2027</div>
-              <div class="tl-what">Expansión europea</div>
-              <div class="tl-desc">Alemania, Francia, Italia. 500 clubes. Partnerships con federaciones FIBA Europe.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="market-stats">
-          <div class="mstat">
-            <div class="mstat-val">2.847</div>
-            <div class="mstat-lbl">clubes de baloncesto en España</div>
-          </div>
-          <div class="mstat">
-            <div class="mstat-val">35K+</div>
-            <div class="mstat-lbl">clubes en Europa</div>
-          </div>
-          <div class="mstat">
-            <div class="mstat-val">€0</div>
-            <div class="mstat-lbl">soluciones de IA comparables en Europa hoy</div>
-          </div>
-          <div class="mstat">
-            <div class="mstat-val">2M+</div>
-            <div class="mstat-lbl">jugadores federados en España</div>
-          </div>
-          <div class="funding-row">
-            <h4>Instrumentos de financiación en curso</h4>
-            <div class="funding-pills">
-              <span class="fpill">Madrid Emprende 2026</span>
-              <span class="fpill">CDTI Neotec</span>
-              <span class="fpill">EU EIC Accelerator</span>
-              <span class="fpill">ENISA</span>
-              <span class="fpill">South Summit</span>
-              <span class="fpill">Santander X</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
